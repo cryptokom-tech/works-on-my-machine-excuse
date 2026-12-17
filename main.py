@@ -9,11 +9,14 @@ grader runs produce byte-identical output.
 import os
 
 LINE = "I wrote 'works on my machine' because the code and my laptop have an understanding, and I am not part of it."
+# Gate: /output/entry.txt must be UTF-8 text of 1-280 chars, not only
+# whitespace. This line is 108 chars, one sentence, no trailing newline.
+OUTPUT = "/output/entry.txt"
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
